@@ -201,6 +201,30 @@ export const projects = [
     },
   },
   {
+    title: 'Semantic API Firewall',
+    text: 'A proxy between an AI agent and its tools that blocks prompt-injected calls using a LoRA-tuned Qwen intent classifier.',
+    art: 'firewall',
+    lenses: ['ai', 'systems'],
+    stack: 'Python · FastAPI · LoRA',
+    link: { label: 'GitHub', href: 'https://github.com/Blebot0/semantic-api-firewall' },
+    details: {
+      kind: 'Cybersecurity Risk course project · 2026 · team of six',
+      summary: 'Identity-based access control can say who an agent is, but not whether a tool call fits its role. This semantic proxy sits between an autonomous AI agent and its tools, judges each proposed call against role boundaries, and returns allow, modify, block or human approval, so a compromised or prompt-injected agent cannot run harmful actions.',
+      highlights: [
+        'LoRA intent classifier fine-tuned on Qwen2.5-1.5B-Instruct (held-out F1 ≈ 0.96), with a 0.5B fallback model',
+        'Stopped 92.7% of held-out attacks with a 1.3% false-block rate, against 73.3% for a rule-only baseline',
+        'Caught 100% of exfiltration, multi-step and obfuscated-SQL attacks in the held-out set',
+        'Fails closed: if the classifier is down or answers badly, the call is blocked',
+        'FastAPI services in Docker Compose (proxy, classifier, mock database, payments and file APIs) plus an audit dashboard of every decision',
+      ],
+      tags: ['LLM security', 'Prompt injection', 'LoRA', 'Qwen2.5', 'FastAPI', 'Docker'],
+      links: [
+        { label: 'View on GitHub', href: 'https://github.com/Blebot0/semantic-api-firewall' },
+        { label: 'Model adapters', href: 'https://huggingface.co/Blebot0/semantic-api-firewall-classifier-lora' },
+      ],
+    },
+  },
+  {
     title: 'Prefill–Decode Disaggregation',
     text: 'Splits LLaMA3-8B prefill and decode phases across two GPUs to study LLM serving trade-offs.',
     art: 'prefill',

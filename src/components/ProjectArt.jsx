@@ -267,7 +267,39 @@ function Portfolio() {
   );
 }
 
+// Agent → semantic proxy (shield) → tools, with one call let through and one blocked
+function Firewall() {
+  const tools = [
+    { y: 46, label: 'query()', ok: true },
+    { y: 84, label: 'transfer()', ok: false },
+    { y: 122, label: 'write_file()', ok: true },
+  ];
+  return (
+    <>
+      <rect x="16" y="58" width="64" height="52" rx="10" fill="var(--surface)" stroke="var(--ai)" strokeWidth="1.8" />
+      <circle cx="40" cy="80" r="3" fill="var(--ai)" />
+      <circle cx="56" cy="80" r="3" fill="var(--ai)" />
+      <path d="M38 92 h20" stroke="var(--ai)" strokeWidth="2" strokeLinecap="round" />
+      <T x="48" y="126" textAnchor="middle" className="art-sm">AGENT</T>
+      <path d="M84 84 H124" stroke="var(--muted)" strokeWidth="2" strokeDasharray="4 4" />
+      <path d="M160 34 L196 46 V86 C196 110 180 126 160 136 C140 126 124 110 124 86 V46 Z" fill="var(--systems)" fillOpacity="0.14" stroke="var(--systems)" strokeWidth="2" />
+      <T x="160" y="80" textAnchor="middle" className="art-lg" style={{ fill: 'var(--systems)' }}>INTENT</T>
+      <T x="160" y="95" textAnchor="middle" className="art-sm">P(unsafe)</T>
+      {tools.map(({ y, label, ok }) => (
+        <g key={label}>
+          <path d={`M198 84 C214 84, 214 ${y + 10}, ${ok ? 232 : 218} ${y + 10}`} fill="none" stroke={ok ? 'var(--swe)' : 'var(--design)'} strokeWidth="2" strokeDasharray={ok ? undefined : '3 3'} />
+          {ok ? null : <path d={`M222 ${y + 4} l12 12 M234 ${y + 4} l-12 12`} stroke="var(--design)" strokeWidth="2.5" strokeLinecap="round" />}
+          <rect x="236" y={y} width="76" height="20" rx="5" fill="var(--surface)" stroke="var(--line)" strokeOpacity={ok ? 1 : 0.5} />
+          <T x="243" y={y + 13} className="art-code" style={ok ? undefined : { opacity: 0.45 }}>{label}</T>
+        </g>
+      ))}
+      <T x="16" y="166" className="art-sm">ALLOW · MODIFY · BLOCK · HUMAN APPROVAL</T>
+    </>
+  );
+}
+
 const ART = {
+  firewall: Firewall,
   portfolio: Portfolio,
   prefill: Prefill,
   narratives: Narratives,
